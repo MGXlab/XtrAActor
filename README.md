@@ -24,21 +24,24 @@ The pipeline has two analyses that run side by side:
 ### External programs used - stay tuned - I'm working on an easy way to get you all of these
 
 You will require the following tools for running this pipeline and please make sure to cite them!
-
-Pharokka:
-Pharokka database:
-Phold:
-Bakta:
-mmseqs2:
-foldseek with gpu:
-foldmason:
-mafft:
-phyloglm:
-Fasttree2-MP:
-pyseer:
-mash:
-ViPTreeGen (needs BLAST):
-Diamond Blastp:
+| Tool | Used for | Code / download |
+|---|---|---|
+| Pharokka | phage annotation | https://github.com/gbouras13/pharokka |
+| Pharokka database | Pharokka's databases | https://pharokka.readthedocs.io/en/latest/install/ |
+| Phold | structure-based phage annotation | https://github.com/gbouras13/phold |
+| Bakta | bacterial (non-phage) annotation | https://github.com/oschwengers/bakta |
+| MMseqs2 | dereplication and protein clustering | https://github.com/soedinglab/MMseqs2 |
+| Foldseek (with GPU) | structure clustering / search | https://github.com/steineggerlab/foldseek |
+| FoldMason | structure-based alignments | https://github.com/steineggerlab/foldmason |
+| MAFFT | protein alignments | https://mafft.cbrc.jp/alignment/software/ |
+| trimAl (optional) | alignment trimming (`--do_trimal`) | https://github.com/inab/trimal |
+| FastTree2-MP | trees per cluster | https://morgannprice.github.io/fasttree/ |
+| phyloglm (R package phylolm) | phylogenetic logistic regression | https://github.com/lamho86/phylolm (CRAN: https://cran.r-project.org/package=phylolm) |
+| pyseer | protein enrichment analysis | https://github.com/mgalardini/pyseer |
+| Mash | genome distances (non-phage) | https://github.com/marbl/Mash |
+| ViPTreeGen | phage genome distances | https://github.com/yosuken/ViPTreeGen |
+| BLAST+ (for ViPTreeGen) | tblastx | https://blast.ncbi.nlm.nih.gov/doc/blast-help/downloadblastdata.html |
+| DIAMOND | all-v-all blastp (`--enrich_distances dice`) | https://github.com/bbuchfink/diamond |
 
 ### conda environments required
 
@@ -245,6 +248,11 @@ The per-cluster plots start as soon as that cluster's random forest has finished
 Run `nextflow run main.nf --help` for the full list with the current defaults. The main options:
 
 ```bash
+─────────────·◆·─◆─·◆·─────────────────────────────────────────
+       Xtr·AA·ctor  ·  extracting amino-acid features across biomes
+        ─────────────────────────────────────────·◆·─◆─·◆·─────────────
+
+
     General:
         --entry_point          'genome' or 'clusters' (required)                  [null]
         --out_dir              Output directory                                   [output_dir_1]
