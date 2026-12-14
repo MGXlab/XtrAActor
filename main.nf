@@ -43,7 +43,7 @@ params.enrich_min_proteins    = 10        // test clusters with at least this ma
 params.genome_tree            = null      // optional Newick tree of all genomes (tip labels = genome IDs) -> pyseer LMM
 params.enrich_distances       = null      // without a tree: 'viptreegen', 'mash' or 'dice' (default: phage viptreegen, non-phage mash)
 params.precomputed_genomes    = null      // genome fastas of the --precomputed_proteins biome(s), for viptreegen / mash; glob allowed
-params.pyseer_env             = "pyseer"  // conda env with pyseer and mash, in /vast/ri65fin/miniconda3 (conda_sh_ri)
+params.pyseer_env             = "pyseer142"  // conda env with pyseer and mash, in /vast/ri65fin/miniconda3 (conda_sh_ri)
 params.pyseer_min_af          = 0.01      // pyseer --min-af: min. fraction of genomes carrying a cluster
 params.pyseer_max_af          = 0.99      // pyseer --max-af
 params.pyseer_max_dimensions  = 10        // MDS dimensions of the distance matrix (fixed-effects model)
@@ -134,7 +134,7 @@ if (params.help) {
         --genome_tree          Newick tree of the genomes (tips = genome IDs); used instead of
                                distances, with pyseer's linear mixed model
         --enrich_distances     Without a tree: 'viptreegen', 'mash' or 'dice'
-                               (default: viptreegen for phages, mash for non-phage)
+                               (default: viptreegen for phages, mash for non-phage) - choose 'dice' if you have a lot of genomes for the speed up
                                The --genome_tree route doesn't use axes at all: pyseer's mixed model takes the whole tree as the correction, so there's no number of dimensions to choose. 
                                With the distance routes (mash, ViPTreeGen, Dice), choosing the number of pyseer_max_dimensions is the trade-off you have to make.
         --precomputed_genomes  Genome fastas of the --precomputed_proteins biome(s) (viptreegen / mash)
